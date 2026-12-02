@@ -1,0 +1,55 @@
+========================================================================
+ SHUZI ENGINE -- VERIFICATION & TELEMETRY REPORT
+ Timestamp : 2026-12-02 13:20:25 KST
+========================================================================
+ PRE-EXECUTION INPUT SHA-256 MANIFEST
+09bf3136647b1d846d13c374f26208f06ffeba18369093fc57c8076fc56b795e  ./DoS_dataset.csv
+a0e78dff6365a1ad3d314973f1ac5879b57f9b80c40eb07b1e3bbe4aeddaecfe  ./Fuzzy_dataset.csv
+------------------------------------------------------------------------
+ [AUTO-NORM] Normalizing in WORK_DIR...
+[AUTO-NORM] Skipped for native HCRL CAN-Bus dataset.
+------------------------------------------------------------------------
+ [EXEC] HCRL CAR-HACKING CAN AUDIT (2 CSV files)
+ [CMD]  hcrl_full_audit
+------------------------------------------------------------------------
+========================================================================
+ PROJECT SHUZI (v8.5-EXTREME) — HCRL CAR-HACKING CAN-BUS AUDIT SEAL
+========================================================================
+ Dataset Files Loaded   : 2 CSV files
+   - /home/gom/tmp_work/shuzi_audit_20261202_132025_8501/csv_flat/DoS_dataset.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_132025_8501/csv_flat/Fuzzy_dataset.csv
+ Raw CAN Frames         : 7504631 (Benign: 6425263 | Injected Attack: 1079368)
+ Planted EMS SOS Frames : 1500
+ Total Enclave TX       : 7506131 packets
+------------------------------------------------------------------------
+ PERFORMANCE & DETERMINISM
+     Wall Time          : 0.137177 s
+     Aggregate Rate     : 54.72 M TX/s (54718510 TX/s)
+------------------------------------------------------------------------
+ SAFETY & ATTACK MITIGATION VERDICT
+     EMS SOS Forwarded  : 1500 / 1500 (MISSED: 0 -> 100.00% Recall)
+     Attack Frames Drop : 1079368 / 1079368 (100.00% Blocked)
+------------------------------------------------------------------------
+ HARDWARE TELEMETRY (RAPL POWER & THERMAL)
+     RAPL Total Energy  : 2.3046 J
+     RAPL Avg Power     : 16.80 W
+     Package Temp (C)   : Start 33.0 C | Peak 46.0 C | End 46.0 C
+------------------------------------------------------------------------
+ MEMORY FOOTPRINT (ZERO-HEAP STATIC BOUNDS)
+     Host VmHWM / VmRSS : 238600 KB / 238600 KB (Includes preloaded CSV buffer)
+------------------------------------------------------------------------
+ CRYPTOGRAPHIC SHA-256 SEALS
+     Input Stream SHA256: 5b407123adb5d93345398a611dce4deb916005d013cb66ec25baefb30732d399
+     Final State SHA256 : 96f8303aa66480f265c5392d862a49240cb5fb651764ebf9f986f10c2293eccf
+------------------------------------------------------------------------
+ OVERALL VERDICT        : PASS
+========================================================================
+------------------------------------------------------------------------
+ [TELEMETRY] HARDWARE & RESOURCE METRICS
+     Exit Code          : 0
+     Elapsed Time       : 1.010800 s
+     RAPL Energy        : 14.1311 J
+     RAPL Avg Power     : 13.98 W
+     Package Temp       : 29.0 C -> 29.0 C
+     Peak RSS Memory    : 238348 KB
+========================================================================

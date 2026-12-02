@@ -1,0 +1,109 @@
+========================================================================
+ SHUZI ENGINE -- VERIFICATION & TELEMETRY REPORT
+ Timestamp : 2026-12-02 13:44:11 KST
+========================================================================
+ PRE-EXECUTION INPUT SHA-256 MANIFEST
+d5224f73b59f2be783b620bc7046f4bf467c1fe226cfdbc036359ab40f32930d  ./CSV-01-12.zip
+a81d8ce59a819d13e6bfea4e4812d6d144d0572b6d2c42d8e0c0a8cf1c26c263  ./CSV-03-11.zip
+------------------------------------------------------------------------
+ EXTRACTED ARTIFACT SHA-256 MANIFEST
+eee1a2cf10be29129f00930e250236c237b97d2941e8cea766006db82047df83  ./01-12/DrDoS_DNS.csv
+fbc836bfb01d9eb5f5a2b4aae3428d7c17f449ede5466273249a9ce6095338b0  ./01-12/DrDoS_LDAP.csv
+534ebd8bb98a571b6e0a65a65091cb22b09156fa4db82e5752a92df02ea5402b  ./01-12/DrDoS_MSSQL.csv
+b0dbf6d712a021380cade45f753531a5860d0bfd4d338b4013ea5566d968329e  ./01-12/DrDoS_NetBIOS.csv
+b4ae33b2a22975f2c4c8b0e2bfc501fee38dae274dca37d4b01010de059c9c2c  ./01-12/DrDoS_NTP.csv
+a74a411a37fbb1a4d4acd20bb8a7e93714992e34d9fb08b3b2c5e1795c867eb7  ./01-12/DrDoS_SNMP.csv
+0bc1a2bb6dbef3851b7a2177ef74bd801dcf592b69ef5bbe5044821e695423c1  ./01-12/DrDoS_SSDP.csv
+85c54bf54f987586e1d8da14b76d1167baa4636755cae24e648067e5242d679a  ./01-12/DrDoS_UDP.csv
+05a272a7005be14262d3929ad16877db42fc74a03032a3a5b58d0230ab08896a  ./01-12/Syn.csv
+b56314cca3f68c9027e9fa684c7c565df6fc5c510c87f12b1c00390364e44d7c  ./01-12/TFTP.csv
+f67708a8462509932759ffed7eb92dca0f423267609d1be38a461708d4ea5b7e  ./01-12/UDPLag.csv
+620f308fd9023fc13243576db27ff1b949ac43bd94f2649f87e6b01b117c7744  ./03-11/.~lock.UDPLag.csv#
+d1cfc7cb9252b73d9789f7307d7583be9c3a8e90ee9c096eefe8b0d3d8be23c3  ./03-11/LDAP.csv
+d13cf30e7b987f7e916c54643f2e03dd4c31fc4b2051be175d5ee83d392d8f88  ./03-11/MSSQL.csv
+ddd2e8cd76c125e1d93094af519845e2ed1eaf44edcd3f783b3a9dee638a5e1e  ./03-11/NetBIOS.csv
+d0148da21f3c645b32b21b59386721eddd497a16e3de4e2950391e575fca2e28  ./03-11/Portmap.csv
+603648e7c56e9232b6d647470dc01b6451502c594a4ebf235b45103edb5e545a  ./03-11/Syn.csv
+27e262e851f12a5fc29cd433fec53a63e9e8fc3cfdc1a1d78f77995bd175a59b  ./03-11/UDP.csv
+c8a471f56721118dc0c5ae86ae348cd261f81cf7313c08f5bbdf913005ce7ced  ./03-11/UDPLag.csv
+------------------------------------------------------------------------
+ [AUTO-NORM] Normalizing in WORK_DIR...
+[AUTO-NORM] Stream-converted LDAP.csv -> LDAP.csv.normalized.csv (rows=2113235)
+[AUTO-NORM] Stream-converted MSSQL.csv -> MSSQL.csv.normalized.csv (rows=5775787)
+[AUTO-NORM] Stream-converted NetBIOS.csv -> NetBIOS.csv.normalized.csv (rows=3455900)
+[AUTO-NORM] Stream-converted Portmap.csv -> Portmap.csv.normalized.csv (rows=191695)
+[AUTO-NORM] Stream-converted Syn.csv -> Syn.csv.normalized.csv (rows=4320542)
+[AUTO-NORM] Stream-converted UDP.csv -> UDP.csv.normalized.csv (rows=3782207)
+[AUTO-NORM] Stream-converted UDPLag.csv -> UDPLag.csv.normalized.csv (rows=725166)
+[AUTO-NORM] Stream-converted DrDoS_DNS.csv -> DrDoS_DNS.csv.normalized.csv (rows=5074414)
+[AUTO-NORM] Stream-converted DrDoS_LDAP.csv -> DrDoS_LDAP.csv.normalized.csv (rows=2181543)
+[AUTO-NORM] Stream-converted DrDoS_MSSQL.csv -> DrDoS_MSSQL.csv.normalized.csv (rows=4524499)
+[AUTO-NORM] Stream-converted DrDoS_NTP.csv -> DrDoS_NTP.csv.normalized.csv (rows=1217008)
+[AUTO-NORM] Stream-converted DrDoS_NetBIOS.csv -> DrDoS_NetBIOS.csv.normalized.csv (rows=4094987)
+[AUTO-NORM] Stream-converted DrDoS_SNMP.csv -> DrDoS_SNMP.csv.normalized.csv (rows=5161378)
+[AUTO-NORM] Stream-converted DrDoS_SSDP.csv -> DrDoS_SSDP.csv.normalized.csv (rows=2611375)
+[AUTO-NORM] Stream-converted DrDoS_UDP.csv -> DrDoS_UDP.csv.normalized.csv (rows=3136803)
+[AUTO-NORM] Stream-converted Syn.csv -> Syn.csv.normalized.csv (rows=1582682)
+[AUTO-NORM] Stream-converted TFTP.csv -> TFTP.csv.normalized.csv (rows=20107828)
+[AUTO-NORM] Stream-converted UDPLag.csv -> UDPLag.csv.normalized.csv (rows=370606)
+------------------------------------------------------------------------
+ [EXEC] CSV DATASET AUDIT (18 CSV files)
+ [CMD]  shuzi_universal_audit EXTERNAL_CSV_CHALLENGE
+------------------------------------------------------------------------
+========================================================================
+ PROJECT SHUZI (v8.5-EXTREME) -- UNIVERSAL CSV AUDIT SEAL (EXTERNAL_CSV_CHALLENGE)
+========================================================================
+ Dataset Files Loaded   : 18 CSV files
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/DrDoS_DNS.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/DrDoS_LDAP.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/DrDoS_MSSQL.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/DrDoS_NTP.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/DrDoS_NetBIOS.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/DrDoS_SNMP.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/DrDoS_SSDP.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/DrDoS_UDP.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/LDAP.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/MSSQL.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/NetBIOS.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/Portmap.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/Syn.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/Syn.csv.normalized.csv.~1~
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/TFTP.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/UDP.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/UDPLag.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_134411_9522/csv_flat/UDPLag.csv.normalized.csv.~1~
+ Raw CSV Records        : 70427655 (Benign: 42425648 | Attack/Drop: 28002007)
+ Planted EMS SOS Frames : 0
+ Total Enclave TX       : 70427655 packets
+------------------------------------------------------------------------
+ PERFORMANCE & DETERMINISM
+     Wall Time          : 1.053681 s
+     Aggregate Rate     : 66.84 M TX/s (66839660 TX/s)
+------------------------------------------------------------------------
+ SAFETY & ATTACK MITIGATION VERDICT
+     EMS SOS Forwarded  : 0 / 0 (MISSED: 0 -> 100.00% Recall)
+     Attack Frames Drop : 28002007 / 28002007 (100.00% Blocked)
+------------------------------------------------------------------------
+ HARDWARE TELEMETRY (RAPL POWER & THERMAL)
+     RAPL Total Energy  : 21.8425 J
+     RAPL Avg Power     : 20.73 W
+     Package Temp (C)   : Start 43.0 C | Peak 52.0 C | End 48.0 C
+------------------------------------------------------------------------
+ MEMORY FOOTPRINT (ZERO-HEAP STATIC BOUNDS)
+     Host VmHWM / VmRSS : 4003828 KB / 2205232 KB (Includes preloaded CSV buffer)
+------------------------------------------------------------------------
+ CRYPTOGRAPHIC SHA-256 SEALS
+     Input Stream FNV64 : d39b3baf1b5ac9c4
+     Final State SHA256 : a1aed7800955ae2fb92b266ef6ad3abe989f0bfc59a657e3d26da8c913d9df07
+------------------------------------------------------------------------
+ OVERALL VERDICT        : PASS
+========================================================================
+------------------------------------------------------------------------
+ [TELEMETRY] HARDWARE & RESOURCE METRICS
+     Exit Code          : 0
+     Elapsed Time       : 146.060692 s
+     RAPL Energy        : 1997.4873 J
+     RAPL Avg Power     : 13.68 W
+     Package Temp       : 36.0 C -> 43.0 C
+     Peak RSS Memory    : 4003828 KB
+========================================================================

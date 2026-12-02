@@ -1,0 +1,95 @@
+========================================================================
+ SHUZI ENGINE -- VERIFICATION & TELEMETRY REPORT
+ Timestamp : 2026-12-02 13:39:14 KST
+========================================================================
+ PRE-EXECUTION INPUT SHA-256 MANIFEST
+c5d8a324baf7d9cdae2ba79f234bfde417335f94b62d61551bdb596050dfd269  ./Benign Traffic.csv
+e8bf2f3cf8dd2bd9f7e2ea1081315f95318088a4ba1bfd09632bd5ad831be5f3  ./DDoS ICMP Flood.csv
+76fc478a2320c3270ffdd1cdfc190838aa63599ca0425752768fd61cedc81084  ./DDoS UDP Flood.csv
+9635618162f69be3ab1542fd843df9f4ac74252c94bcb3f7ef0def4af9ea2339  ./DoS ICMP Flood.csv
+6b9f913b038a48e0712b7c28de50c4399c17a0f5c88afd17563134dfd6d4375f  ./DoS TCP Flood.csv
+f48e07261d61a7511684888ba6ade5cde0f48c7804e5cc8ec5894dfce581e052  ./DoS UDP Flood.csv
+a13dcf0394ac495be42688fdae4e95af935aef3be9a7e44c505f8ff6556dda12  ./MITM ARP Spoofing.csv
+4ea8d2b2fc9eaa5a95c1b7a90622e6920845803948222f49053532e94a711392  ./MQTT DDoS Publish Flood.csv
+1d32f114152cbad8ce180f4546d887e382484339f4a01dfd5388e12df423cf1e  ./MQTT DoS Connect Flood.csv
+31933179fee98949339edd20d6aeb4a3ddd190b3c3a5cc9474a4e3f6635f4d69  ./MQTT DoS Publish Flood.csv
+013603a78e4e42f09c53c51885c15fc3069db678fb45c3397e5060082b5338af  ./MQTT Malformed.csv
+1223486f810ff4e300964add69a6305e8e47455225c40265327a0a285a06cecc  ./Recon OS Scan.csv
+0a7dd97ac9804cb01db00a8a015a9a2437fc5f24dfdc4f04202f92c4ff08ec66  ./Recon Ping Sweep.csv
+f34867a311d89626181b755920f34982b852b1ee59fb9bcf3261ae5df95e23ae  ./Recon Port Scan.csv
+1ea7bcb3de9795d805120cdc46bf96dc5eb5aaeb1b0ff1b7906994e43a1a60b4  ./Recon Vulnerability Scan.csv
+------------------------------------------------------------------------
+ [AUTO-NORM] Normalizing in WORK_DIR...
+[AUTO-NORM] Stream-converted Benign Traffic.csv -> Benign Traffic.csv.normalized.csv (rows=32620)
+[AUTO-NORM] Stream-converted DDoS ICMP Flood.csv -> DDoS ICMP Flood.csv.normalized.csv (rows=2552)
+[AUTO-NORM] Stream-converted DDoS UDP Flood.csv -> DDoS UDP Flood.csv.normalized.csv (rows=2576)
+[AUTO-NORM] Stream-converted DoS ICMP Flood.csv -> DoS ICMP Flood.csv.normalized.csv (rows=2107)
+[AUTO-NORM] Stream-converted DoS TCP Flood.csv -> DoS TCP Flood.csv.normalized.csv (rows=2106916)
+[AUTO-NORM] Stream-converted DoS UDP Flood.csv -> DoS UDP Flood.csv.normalized.csv (rows=3115)
+[AUTO-NORM] Stream-converted MITM ARP Spoofing.csv -> MITM ARP Spoofing.csv.normalized.csv (rows=1053)
+[AUTO-NORM] Stream-converted MQTT DDoS Publish Flood.csv -> MQTT DDoS Publish Flood.csv.normalized.csv (rows=413913)
+[AUTO-NORM] Stream-converted MQTT DoS Connect Flood.csv -> MQTT DoS Connect Flood.csv.normalized.csv (rows=238031)
+[AUTO-NORM] Stream-converted MQTT DoS Publish Flood.csv -> MQTT DoS Publish Flood.csv.normalized.csv (rows=953)
+[AUTO-NORM] Stream-converted MQTT Malformed.csv -> MQTT Malformed.csv.normalized.csv (rows=2246)
+[AUTO-NORM] Stream-converted Recon OS Scan.csv -> Recon OS Scan.csv.normalized.csv (rows=85317)
+[AUTO-NORM] Stream-converted Recon Ping Sweep.csv -> Recon Ping Sweep.csv.normalized.csv (rows=71)
+[AUTO-NORM] Stream-converted Recon Port Scan.csv -> Recon Port Scan.csv.normalized.csv (rows=485522)
+[AUTO-NORM] Stream-converted Recon Vulnerability Scan.csv -> Recon Vulnerability Scan.csv.normalized.csv (rows=8321)
+------------------------------------------------------------------------
+ [EXEC] CSV DATASET AUDIT (15 CSV files)
+ [CMD]  shuzi_universal_audit EXTERNAL_CSV_CHALLENGE
+------------------------------------------------------------------------
+========================================================================
+ PROJECT SHUZI (v8.5-EXTREME) -- UNIVERSAL CSV AUDIT SEAL (EXTERNAL_CSV_CHALLENGE)
+========================================================================
+ Dataset Files Loaded   : 15 CSV files
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/Benign Traffic.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/DDoS ICMP Flood.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/DDoS UDP Flood.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/DoS ICMP Flood.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/DoS TCP Flood.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/DoS UDP Flood.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/MITM ARP Spoofing.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/MQTT DDoS Publish Flood.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/MQTT DoS Connect Flood.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/MQTT DoS Publish Flood.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/MQTT Malformed.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/Recon OS Scan.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/Recon Ping Sweep.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/Recon Port Scan.csv.normalized.csv
+   - /home/gom/tmp_work/shuzi_audit_20261202_133914_9226/csv_flat/Recon Vulnerability Scan.csv.normalized.csv
+ Raw CSV Records        : 3385313 (Benign: 32620 | Attack/Drop: 3352693)
+ Planted EMS SOS Frames : 0
+ Total Enclave TX       : 3385313 packets
+------------------------------------------------------------------------
+ PERFORMANCE & DETERMINISM
+     Wall Time          : 0.021754 s
+     Aggregate Rate     : 155.62 M TX/s (155616503 TX/s)
+------------------------------------------------------------------------
+ SAFETY & ATTACK MITIGATION VERDICT
+     EMS SOS Forwarded  : 0 / 0 (MISSED: 0 -> 100.00% Recall)
+     Attack Frames Drop : 3352693 / 3352693 (100.00% Blocked)
+------------------------------------------------------------------------
+ HARDWARE TELEMETRY (RAPL POWER & THERMAL)
+     RAPL Total Energy  : 0.3336 J
+     RAPL Avg Power     : 15.33 W
+     Package Temp (C)   : Start 37.0 C | Peak 37.0 C | End 31.0 C
+------------------------------------------------------------------------
+ MEMORY FOOTPRINT (ZERO-HEAP STATIC BOUNDS)
+     Host VmHWM / VmRSS : 128752 KB / 110124 KB (Includes preloaded CSV buffer)
+------------------------------------------------------------------------
+ CRYPTOGRAPHIC SHA-256 SEALS
+     Input Stream FNV64 : 869ada64ed67bca9
+     Final State SHA256 : 51d3e7ca271882f48b1b17bde93275c1f9325b12b0009f763b3d70ca2d28978c
+------------------------------------------------------------------------
+ OVERALL VERDICT        : PASS
+========================================================================
+------------------------------------------------------------------------
+ [TELEMETRY] HARDWARE & RESOURCE METRICS
+     Exit Code          : 0
+     Elapsed Time       : 4.111579 s
+     RAPL Energy        : 55.1647 J
+     RAPL Avg Power     : 13.42 W
+     Package Temp       : 27.0 C -> 27.0 C
+     Peak RSS Memory    : 128752 KB
+========================================================================
