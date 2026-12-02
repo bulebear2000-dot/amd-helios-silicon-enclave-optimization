@@ -4,7 +4,7 @@
 
 | Core Footprint | Time-to-Market Advantage | Empirical Throughput & Power | IP Provenance & Status |
 | :--- | :--- | :--- | :--- |
-| **`14 KB` Bare-Metal**<br>*(0 B Runtime Heap)* | **-18 to 36 Months**<br>*(Zero ASIC Tape-Out / NRE)* | **`61.89–159.53 M TX/s`**<br>**`18.53 W`** Avg Power (UNB 70.4M) | **100% Clean-Room IP**<br>*(US/KR Compliant \| Patent Pending)* |
+| **`14 KB` Bare-Metal**<br>*(0 B Runtime Heap)* | **-18 to 36 Months**<br>*(Zero ASIC Tape-Out / NRE)* | **`54.72–155.62 M TX/s`**<br>**`15.33–21.46 W`** RAPL Power (UNB 70.4M) | **100% Clean-Room IP**<br>*(US/KR Compliant \| Patent Pending)* |
 
 ---
 
@@ -28,8 +28,8 @@
 
 | Domain | Verified Capability & Audit Proof |
 | :--- | :--- |
-| **Compute & Thermal ROI** | Processes **70.43M real UNB CIC-DDoS2019 flows** in **`1.044 s` (`67.49 M TX/s`)** and **3.39M IoT/MQTT records** in **`0.021 s` (`159.53 M TX/s`)** at **`18.53 W`** average RAPL power (`50.0 °C` peak air-cooled, zero throttling). |
-| **Automotive & Space Interlock** | Absorbs **7.51M HCRL CAN-Bus frames** (`65.86 M TX/s`) and **7.53M Ground+Space hybrid packets** (CAN-Bus attack + CelesTrak solar wind, **`61.89 M TX/s`**, **`1,506 / 1,506` SOS recall**) while enforcing **ISO 26262 Fail-Closed `AUTH_LOCKED`** (`0` unauthorized bypasses while locked). |
+| **Compute & Thermal ROI** | Processes **70.43M real UNB CIC-DDoS2019 flows** in **`1.054 s` (`66.84 M TX/s`)** and **3.39M IoT/MQTT records** in **`0.022 s` (`155.62 M TX/s`)** at **`15.33–21.46 W`** average RAPL power (`37.0–52.0 °C` peak air-cooled, zero throttling). |
+| **Automotive & Space Interlock** | Absorbs **7.51M HCRL CAN-Bus frames** (`54.72 M TX/s`) and **7.53M Ground+Space hybrid packets** (CAN-Bus attack + CelesTrak solar wind, **`61.89 M TX/s`**, **`1,506 / 1,506` SOS recall**) while enforcing **ISO 26262 Fail-Closed `AUTH_LOCKED`** (`0` unauthorized bypasses while locked). |
 | **Zero-Visibility PHI Vault** | Confines telemetry inside an OS-decoupled static enclave (`14 KB` core, `0 B` dynamic runtime heap) with hardware-enforced AES-256 encryption, eliminating external memory-scraping or PHI exposure (HIPAA/GDPR). |
 | **Immutable Audit Trail** | Generates cryptographically sealed `SHA-256` input/output manifests across all runs, including **`500,000` Unicode/encoding-confusion payloads** (`13,758 / 13,758` valid SOS forwarded, **`MISSED: 0`**, **`0` false positives**). |
 
@@ -47,4 +47,3 @@
 All Track A challenges and Track B enterprise IP inquiries are processed exclusively via our encrypted asynchronous portal *(requires Inquiry Track, verified email, and target vertical)*:
 
 ### 👉 **[Access Asynchronous Enterprise Intake Portal](https://docs.google.com/forms/d/e/1FAIpQLScdm_8xb3I5zMYN7EsDksdNFwrgrdi9eIfVo3IcS2RM3S5QYw/viewform)**
-
