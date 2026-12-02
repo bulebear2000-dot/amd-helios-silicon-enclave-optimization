@@ -4,7 +4,7 @@
 
 ## Overview
 
-**Project Shuzi (v8.5-EXTREME)** eliminates critical security, privacy, and infrastructure bottlenecks across public safety, healthcare, offline edge commerce, automotive ECUs, NTN satellites, and hyperscale AI data centers. Executing inside an ultra-compact **`14 KB` freestanding bare-metal core** (`0 B` runtime heap), it delivers deterministic, fail-closed hardware survival verified across **70.43M UNB CIC-DDoS2019 flows (`67.49 M TX/s`)**, **7.53M Ground+Space hybrid packets (HCRL CAN-Bus + CelesTrak Solar Wind, `100.00% SOS Recall`)**, **500k Unicode/encoding confusion payloads**, and **ISO 26262 Fail-Closed hardware lock/restore sequences**.
+**Project Shuzi (v8.5-EXTREME)** eliminates critical security, privacy, and infrastructure bottlenecks across public safety, healthcare, offline edge commerce, automotive ECUs, NTN satellites, and hyperscale AI data centers. Executing inside an ultra-compact **`14 KB` freestanding bare-metal core** (`0 B` runtime heap), it delivers deterministic, fail-closed hardware survival verified across **70.43M UNB CIC-DDoS2019 flows (`66.84 M TX/s`)**, **7.53M Ground+Space hybrid packets (HCRL CAN-Bus + CelesTrak Solar Wind, `100.00% SOS Recall`)**, **500k Unicode/encoding confusion payloads**, and **ISO 26262 Fail-Closed hardware lock/restore sequences**.
 
 ## Use Case Matrix (At-a-Glance)
 
@@ -14,7 +14,7 @@
 | **2. Zero-Visibility PHI Vault** | Healthcare, Digital Health, Insurance | Malware & external memory scraping of patient data (PHI) | **OS-decoupled static memory vault** (`0 B` runtime heap, AES-256) for HIPAA/GDPR compliance |
 | **3. Sat-to-5G & Offline Settlement** | NTN Satellites, Payments, Mobility | Solar storms, RF jamming dropouts & failed offline transactions | **Dedicated anti-jamming control channel** (`100.00%` SOS survival) & tamper-proof offline edge sync |
 | **4. Reversible ECU Soft-Brick** | Automotive OEMs, Tier-1s, Fleet Ops | CAN-bus injection & destructive eFuse tripping | **Fail-Closed `VEH_SOFT_BRICK` (`AUTH_LOCKED`)**; master-token-only recovery (`0` unauthorized bypasses) |
-| **5. AI Cluster Front-End Offload** | Hyperscale IDCs, Cloud, AI GPU Clusters | DDoS DRAM saturation & costly liquid-cooling CAPEX | **100.00% volumetric DDoS shedding** at `67.49–159.53 M TX/s` (`18.53 W` air-cooled) |
+| **5. AI Cluster Front-End Offload** | Hyperscale IDCs, Cloud, AI GPU Clusters | DDoS DRAM saturation & costly liquid-cooling CAPEX | **100.00% volumetric DDoS shedding** at `54.72–155.62 M TX/s` (`15.33–21.46 W` air-cooled) |
 
 ---
 
@@ -51,7 +51,7 @@
 * **Target Sector:** Automotive OEMs, Tier-1 ECU Suppliers, & Connected Fleet Operators
 * **Operational Challenge:** Modern connected vehicles face rising CAN-bus injection attacks and relay thefts, while traditional hardware security responses (such as physical eFuse tripping) permanently destroy expensive ECU hardware.
 * **Shuzi Architecture Solution:**
-  * Absorbs **7.51M real automotive CAN-Bus frames** (`DoS` & `Fuzzy` flooding from the Korea Univ. HCRL Car-Hacking benchmark) at **65.86 M TX/s (`0.114 s`)**, blocking **100.00% (`1,079,368 / 1,079,368`)** of injected attack frames while preserving **100.00% (`1,500 / 1,500`)** emergency SOS recall.
+  * Absorbs **7.51M real automotive CAN-Bus frames** (`DoS` & `Fuzzy` flooding from the Korea Univ. HCRL Car-Hacking benchmark) at **54.72 M TX/s (`0.137 s`)**, blocking **100.00% (`1,079,368 / 1,079,368`)** of injected attack frames while preserving **100.00% (`1,500 / 1,500`)** emergency SOS recall.
   * Upon detecting unauthorized intrusion (`VEH_SOFT_BRICK`), immediately transitions to strict **ISO 26262 Fail-Closed lock (`AUTH_LOCKED`)**—blocking all subsequent frames (including any spoofed bypass attempts) without permanently damaging the silicon.
   * Restores normal powertrain and bus operations exclusively upon constant-time **Cryptographic Master Token** authentication (verified across all 14 state-transition and invalid-token test scenarios).
 
@@ -61,6 +61,7 @@
 * **Target Sector:** Hyperscale Data Centers (IDCs), Cloud Providers, AI GPU Clusters, & Silicon Vendors (EPYC / Xeon / Grace)
 * **Operational Challenge:** Massive volumetric DDoS floods and malformed network noise saturate DRAM bandwidth and waste expensive CPU/GPU cycles, forcing operators into costly liquid-cooling retrofits and multi-year utility grid interconnection delays.
 * **Shuzi Architecture Solution:**
-  * Operates as an ultra-compact **`14 KB` bare-metal** zero-copy pre-filter ahead of backend storage and AI GPU tiers, verified against **70.43M real UNB CIC-DDoS2019 flows** at **67.49 M TX/s (`1.044 s`)** and **3.39M industrial IoT/MQTT attack records** at **159.53 M TX/s (`0.021 s`)** with **100.00% attack drop**.
-  * Sustains high-throughput packet filtering at just **18.53–20.79 W** average package power (`50.0°C` peak on air-cooled 4x P-Cores, zero thermal throttling), unlocking higher compute density within existing air-cooled rack power envelopes without custom silicon modifications.
+  * Operates as an ultra-compact **`14 KB` bare-metal** zero-copy pre-filter ahead of backend storage and AI GPU tiers, verified against **70.43M real UNB CIC-DDoS2019 flows** at **66.84 M TX/s (`1.054 s`)** and **3.39M industrial IoT/MQTT attack records** at **155.62 M TX/s (`0.022 s`)** with **100.00% attack drop**.
+  * Sustains high-throughput packet filtering at just **15.33–21.46 W** average package power (`37.0–52.0°C` peak on air-cooled 4x P-Cores, zero thermal throttling), unlocking higher compute density within existing air-cooled rack power envelopes without custom silicon modifications.
   * Reduces infrastructure CAPEX/OPEX by eliminating dedicated scrubbing appliances and Direct-to-Chip (DLC) liquid-cooling dependencies.
+
