@@ -13,14 +13,14 @@
 | Dimension | Legacy Security Stack | Project Shuzi (v8.5-EXTREME) |
 | :--- | :--- | :--- |
 | **Execution Footprint** | 100 MB – 4 GB+ *(Host OS Kernel + Containers + Heap)* | **14 KB Core** *(Freestanding Black-Box, 0 B Runtime Heap)* |
-| **Throughput & Power** | Chokes under malformed traffic | **61.89–159.53 M TX/s** batch at **15.33–21.46 W** |
+| **Throughput & Power** | Chokes under malformed traffic | **54.72–155.62 M TX/s** batch at **15.33–21.46 W** |
 | **Failure Mode** | Vulnerable to OS compromise, memory leaks & OOM | **Zero-Leak & OS-Decoupled** *(Fail-closed hardware interlock)* |
 
 ---
 
 ## 1. Key Enterprise Advantages ("Must-Haves")
 
-* **Extreme Throughput & Air-Cooled Efficiency:** Sustains **61.89–159.53 M TX/s** across real-world network DDoS (`70.43M` UNB CIC-DDoS2019 flows) and automotive/space weather hybrid (`7.53M` HCRL CAN-Bus + CelesTrak solar wind) workloads at **15.33–21.46 W** average package power—boosting rack and edge density without liquid-cooling CAPEX.
+* **Extreme Throughput & Air-Cooled Efficiency:** Sustains **54.72–155.62 M TX/s** across real-world network DDoS (`70.43M` UNB CIC-DDoS2019 flows) and automotive/space weather hybrid (`7.53M` HCRL CAN-Bus + CelesTrak solar wind) workloads at **15.33–21.46 W** average package power—boosting rack and edge density without liquid-cooling CAPEX.
 * **Deterministic Memory Safety (`0 B` Heap):** Confines execution strictly within a **`14 KB`** sealed static enclave (`0 B` runtime heap), structurally eliminating OOM crashes, memory leaks, and dynamic allocation attack surfaces.
 * **Cross-Silicon & Zero-Tape-Out Deployment:** Deploys Day-1 as a sealed bare-metal firmware module on COTS **`x86_64` / `ARM64`** processors across data centers, SDVs, and NTN satellites without requiring custom silicon modifications.
 * **OS-Decoupled & Fail-Closed Survival:** Operates completely independent of Linux, Windows, Android, or RTOS kernels—absorbing adversarial protocol/encoding storms and enforcing immediate **`ISO 26262` Fail-Closed hardware interlocks (`AUTH_LOCKED`)** with zero security bypasses and **100.00% `EMS_SOS` survival**.
@@ -71,7 +71,7 @@ All verification results reported below were produced on physical `x86_64` hardw
 
 | Technical Architecture | Business, Operational & Legal Value |
 | :--- | :--- |
-| **14 KB Bare-Metal Core**<br>(`61.89–159.53 M TX/s` \| `18.53 W` Avg RAPL) | **Maximum Infrastructure TCO Compression:** Processes **70.43M** real network DDoS flows in **1.044 s** and **7.51M** automotive CAN frames in **0.114 s** at **18.53–20.79 W** on standard air-cooled 4x P-Cores with zero throttling—consolidating multi-node clusters onto edge or standard servers. |
+| **14 KB Bare-Metal Core**<br>(`54.72–155.62 M TX/s` \| `15.33–21.46 W` RAPL) | **Maximum Infrastructure TCO Compression:** Processes **70.43M** real network DDoS flows in **1.054 s** and **7.51M** automotive CAN frames in **0.137 s** at **15.33–21.46 W** on standard air-cooled 4x P-Cores with zero throttling—consolidating multi-node clusters onto edge or standard servers. |
 | **Bounded Static Memory Vault**<br>(`0 B` Runtime Heap) | **Zero OOM Downtime & HIPAA/GDPR Mitigation:** Confines all execution state inside hardware-isolated static memory bounds with zero dynamic heap—eliminating OOM crashes and dynamic memory scraping or PHI data exposure. |
 | **OS-Decoupled Hardware Interlock**<br>*(Fail-Closed `AUTH_LOCKED` + Token Restore)* | **Certification-Ready Safety Evidence:** Proves deterministic fail-closed survival across **500k encoding-confusion payloads** (`MISSED: 0`), **14 state-transition scenarios** (`0` unauthorized bypasses while locked), and **real solar wind + CAN-Bus hybrid storms** (`1,506 / 1,506` SOS recall), supporting automotive (**ISO 26262**) and aerospace (**DO-178C**) workflows. |
 
