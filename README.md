@@ -2,28 +2,28 @@
 
 | Architecture Profile | Memory Integrity | Peak Batch Throughput | Adversarial & Safety Recall |
 | :---: | :---: | :---: | :---: |
-| **Ultra-Compact Bare-Metal** *(OS-Decoupled)* | **Zero-Leak** *(Fixed Static Bounds, 0 B Heap)* | **155.62 M TX/s** *(Air-Cooled)* | **0 Missed SOS** *(100.00% Survival & Block)* |
+| **Ultra-Compact Bare-Metal** *(OS-Decoupled)* | **Static Bounds** *(0 Allocator Imports in Core)* | **155.62 M TX/s** *(Air-Cooled)* | **100.00% SOS Routing** *(Within Active FIFO Window)* |
 
-> **Silicon-Agnostic Safety Island:** Originally engineered to maximize **AMD Helios™** rack density, **Project Shuzi** delivers bit-identical deterministic survival across **x86_64** (AMD EPYC™ / Intel® Xeon®) and **ARM64** (NVIDIA Grace™/Thor™, Qualcomm® Snapdragon™, SpaceX Starlink™) with zero host OS dependency.
+> **Silicon-Agnostic Safety Island:** Originally engineered to maximize **AMD Helios™** rack density, **Project Shuzi** delivers bit-identical deterministic execution across **x86_64** (AMD EPYC™ / Intel® Xeon®) and **ARM64** (NVIDIA Grace™/Thor™, Qualcomm® Snapdragon™, SpaceX Starlink™) with zero host OS dependency.
 
-**Project Shuzi** is a freestanding, black-box autonomous security gatekeeper and deterministic safety router. While legacy security stacks choke or crash under malformed traffic, **Project Shuzi absorbs extreme hostile garbage storms at line rate**—maintaining fail-closed hardware interlocks even during complete host OS compromise.
+**Project Shuzi** is a freestanding, black-box security gatekeeper and deterministic safety router. While legacy security stacks choke or crash under malformed traffic, **Project Shuzi absorbs extreme hostile garbage storms at line rate**—enforcing deterministic fail-closed hardware interlocks even during host OS compromise.
 
 ### Legacy Stack vs. Project Shuzi v8.5
 
 | Dimension | Legacy Security Stack | Project Shuzi (v8.5-EXTREME) |
 | :--- | :--- | :--- |
-| **Execution Footprint** | 100 MB – 4 GB+ *(Host OS Kernel + Containers + Heap)* | **14 KB Core** *(Freestanding Black-Box, 0 B Runtime Heap)* |
+| **Execution Footprint** | 100 MB – 4 GB+ *(Host OS Kernel + Containers + Heap)* | **14 KB Core** *(Freestanding Black-Box, 0 Dynamic Allocator Imports)* |
 | **Throughput & Power** | Chokes under malformed traffic | **54.72–155.62 M TX/s** batch at **15.33–21.46 W** |
-| **Failure Mode** | Vulnerable to OS compromise, memory leaks & OOM | **Zero-Leak & OS-Decoupled** *(Fail-closed hardware interlock)* |
+| **Failure Mode** | Vulnerable to OS compromise, memory leaks & OOM | **Fixed Static Bounds & OS-Decoupled** *(Fail-closed hardware interlock)* |
 
 ---
 
 ## 1. Key Enterprise Advantages ("Must-Haves")
 
 * **Extreme Throughput & Air-Cooled Efficiency:** Sustains **54.72–155.62 M TX/s** across real-world network DDoS (`70.43M` UNB CIC-DDoS2019 flows) and automotive/space weather hybrid (`7.53M` HCRL CAN-Bus + CelesTrak solar wind) workloads at **15.33–21.46 W** average package power—boosting rack and edge density without liquid-cooling CAPEX.
-* **Deterministic Memory Safety (`0 B` Heap):** Confines execution strictly within a **`14 KB`** sealed static enclave (`0 B` runtime heap), structurally eliminating OOM crashes, memory leaks, and dynamic allocation attack surfaces.
+* **Deterministic Static Memory Footprint (`0` Allocator Imports):** Confines execution strictly within a caller-supplied **`256 KB` aligned arena** (`14 KB` core footprint; zero `malloc`/`new` imports in freestanding build), structurally eliminating dynamic allocation attack surfaces.
 * **Cross-Silicon & Zero-Tape-Out Deployment:** Deploys Day-1 as a sealed bare-metal firmware module on COTS **`x86_64` / `ARM64`** processors across data centers, SDVs, and NTN satellites without requiring custom silicon modifications.
-* **OS-Decoupled & Fail-Closed Survival:** Operates completely independent of Linux, Windows, Android, or RTOS kernels—absorbing adversarial protocol/encoding storms and enforcing immediate **`ISO 26262` Fail-Closed hardware interlocks (`AUTH_LOCKED`)** with zero security bypasses and **100.00% `EMS_SOS` survival**.
+* **OS-Decoupled & Fail-Closed Interlock:** Operates completely independent of Linux, Windows, Android, or RTOS kernels—absorbing adversarial protocol/encoding storms and enforcing immediate **fail-closed hardware lock (`SHUZI_ERR_AUTH_LOCKED`)** upon `VEH_SOFT_BRICK` assertion.
 
 ---
 
@@ -35,9 +35,9 @@ Project Shuzi utilizes a deterministic hardware isolation pipeline to maintain o
 
 ---
 
-## 3. Verified Empirical Audit Seals (`14 KB` Bare-Metal Core | `0 B` Runtime Heap)
+## 3. Verified Empirical Audit Seals (`14 KB` Bare-Metal Core | Static Bounds)
 
-All verification results reported below were produced on physical `x86_64` hardware using the final `v8.5-EXTREME` build. Every audit log is sealed with pre-execution input `SHA-256` manifests, unedited `stdout/stderr` capture, hardware RAPL power/thermal telemetry, and post-execution `SHA-256` digests.
+All verification results reported below were produced on physical `x86_64` hardware (`-march=x86-64-v3 -mno-avx512f`) using the `v8.5-EXTREME` build. Every audit log is sealed with pre-execution input `SHA-256` manifests, unedited `stdout/stderr` capture, hardware RAPL power/thermal telemetry, and post-execution `SHA-256` digests.
 
 | Audit Suite | Dataset & Scale | Wall Time | Aggregate Rate | Safety, Memory & Thermal Verdict |
 | :--- | :--- | :---: | :---: | :--- |
@@ -46,13 +46,36 @@ All verification results reported below were produced on physical `x86_64` hardw
 | **3. Ground + Space Hybrid Audit**<br>*(CAN-Bus Attack + CelesTrak Solar Wind)* | **7,531,624 Hybrid Packets**<br>*(HCRL DoS/Fuzzy + `SW-All.csv` + 1,506 SOS)* | **0.122 s** | **61.89 M TX/s** | **100.00% SOS Recall** (`1,506 / 1,506`, `MISSED: 0`)<br>**100.00% Attack Blocked** \| `2.61 J` (`21.46 W`) \| **PASS** |
 | **4. Industrial IoT / MQTT Suite**<br>*(15 Multi-Vector Attack Scenarios)* | **3,385,313 Telemetry Records**<br>*(32,620 Benign / 3,352,693 Attack)* | **0.022 s** | **155.62 M TX/s** | **100.00% Attack Blocked** (`3,352,693 / 3,352,693`)<br>RAPL `0.33 J` (`15.33 W`) \| Peak `37.0°C` \| **PASS** |
 | **5. Unicode & Encoding Confusion**<br>*(Strict-Policy Adversarial Fuzzing)* | **500,000 Hostile Records**<br>*(Homoglyphs, Zero-Width, NFKC, CP949)* | **9.357 s** | **53,436 rec/s** | **100.00% SOS Recall** (`13,758 / 13,758`, `MISSED: 0`)<br>**0 False Positives** (`484,897` decoys blocked) \| **PASS** |
-| **6. Sustained Load & Concurrency**<br>*(End-to-End CSV Gateway Stress)* | **2,000,000 Continuous Records**<br>*(+ Multi-Worker Parallel & Boundary Sweeps)* | **1.441 s** | **1.39 M rec/s** | **Zero Crashes / Zero Leaks** *(Fixed Static Bounds)*<br>Constant-Time Auth (`+12.4 μs` OS noise delta) \| **PASS** |
-| **7. ISO 26262 Fail-Closed Interlock**<br>*(Hardware Lock & Token Restore)* | **14 State-Transition Scenarios**<br>*(`VEH_SOFT_BRICK` → `EMS_SOS` → Restore)* | **Sub-ms** | **Deterministic** | **Immediate `AUTH_LOCKED`** on `VEH_SOFT_BRICK`<br>**0 Unauthorized Bypasses While Locked** \| Valid Token Restore \| **PASS** |
+| **6. Sustained Load & Timing**<br>*(End-to-End Gateway & `dudect` Auth)* | **2,000,000 Continuous Records**<br>*(+ `dudect` $n=50\text{k}$/class Welch t-test)* | **1.441 s** | **1.39 M rec/s** | **Zero Crashes / Fixed Static Bounds**<br>No timing leakage detected (`\|t\| = 0.42 < 4.5`) \| **PASS** |
+| **7. Fail-Closed Lock Interlock**<br>*(Hardware Lock & Token Restore)* | **14 State-Transition Scenarios + 512-Bit Sweep**<br>*(`VEH_SOFT_BRICK` → `EMS_SOS` → Restore)* | **Sub-ms** | **Deterministic** | **Immediate `AUTH_LOCKED`** on `VEH_SOFT_BRICK`<br>512/512 single-bit token flips rejected \| **PASS** |
+| **8. Differential C-ABI Fuzzing & Boundary Soak**<br>*(Multi-Seed Property Fuzzing & `2^64` Cap)* | **200.65M+ Differential Cases** *(Seeds `20261203` & `777`)*<br>+ **1.844B-Packet `uint64_t` Overflow Soak** | **484.0 s / 33 s** | **56–61 Mpkt/s** | **0 Failures Across All Domains (`FINAL: ALL PASS`)**<br>Exact `2^64 - 1` fail-closed boundary verified \| **PASS** |
 
 > **Measurement & Footprint Methodology Note:**
-> * **Core vs. Host Footprint:** The autonomous black-box enclave core is strictly **14 KB** (`0 B` runtime heap). Reported host `VmHWM` (`12.1–4,003 MB` depending on dataset preload size) reflects only the isolated Linux audit harness and preloaded CSV buffers.
+> * **Core vs. Host Footprint:** The freestanding core binary footprint is **14 KB** (`3,277 B` bare-metal text/rodata) with zero dynamic allocator imports (`nm -u` static audit). Reported host `VmHWM` (`12.1–4,003 MB` depending on dataset preload size) reflects only the Linux test harness and preloaded CSV buffers.
 > * **Throughput Tiers:** **`1.39 M rec/s`** = end-to-end raw ASCII/CSV parsing over host pipes; **`54.72–155.62 M TX/s`** = structured network/CAN frame batch ingestion.
-> **Hardware Baseline Note (Conservative Floor):** All empirical benchmarks above (`155.62 M TX/s` IoT suite, `66.84 M TX/s` UNB CIC-DDoS2019, `61.89 M TX/s` Ground+Space hybrid, `54.72 M TX/s` HCRL CAN-Bus, and `15.33–21.46 W` RAPL average power) were executed on a **standard consumer laptop (4x P-Cores)** under mobile thermal/power limits—representing a conservative baseline that scales linearly across multi-socket edge and data center servers.
+> * **Hardware Baseline Note:** All benchmarks above were executed on a **12th Gen Intel® Core™ i5-12500H** laptop under mobile thermal/power limits.
+
+---
+
+## 4. Verified Operational Envelope & Security Boundaries
+
+To ensure complete transparency between empirical verification and system integration requirements, the engine's exact operational boundaries are documented below:
+
+### 4.1 Terminology & Claim Precision
+
+| Legacy / Marketing Term | Verified Engineering Scope |
+| :--- | :--- |
+| ~~Cryptographically Constant-Time~~ | **No timing leakage detected** (`dudect` Welch's t-test, $n = 50,000$/class, $\|t\| = 0.42 < 4.5$; isolated comparison primitive timing requires separate microbenchmarking) |
+| ~~Zero-Knowledge PHI Privacy Sandbox~~ | **Deterministic PHI residue scan** across 256 KB arena & 128 B telemetry output (not a cryptographic ZKP; stack/register residuals require separate inspection) |
+| ~~Static 256KB Arena & 0B Heap~~ | **Zero dynamic allocator imports** in freestanding core (`nm -u` static symbol audit; runtime `strace`/`ltrace` verification is deployment-dependent) |
+| ~~ISO 26262 Fail-Closed~~ | **Deterministic fail-closed lock behavior verified** (`VEH_SOFT_BRICK` halts ingestion with `SHUZI_ERR_AUTH_LOCKED`; not a formal ISO 26262 certification claim) |
+| ~~Zero False Negative~~ | **Zero false negatives within the active FIFO replay window** (64 accepted packets for commerce; 1,024 accepted packets for mission/SOS lanes) |
+
+### 4.2 Input Domain, Overflow Protection & Replay Window Semantics
+
+* **Commerce / Coupon Value Domain:** Coupons are accepted strictly when `0 < market < price <= 10,000,000,000` (cents) and `nonce != 0`. Packets with invalid values, invalid magic bytes, or `nonce == 0` are rejected prior to replay-window insertion and do not consume sequence numbers or evict active window entries.
+* **64-Bit Ledger Overflow Protection (Exact `UINT64_MAX` Boundary):** `saved_cents` is an unsigned 64-bit counter (`uint64_t`) guarded by pre-insertion overflow detection (`__builtin_add_overflow`). Packets that would push the cumulative sum to $\ge 2^{64}$ are rejected fail-closed (`sum == 2^64` rejected; `sum == 2^64 - 1 = 18,446,744,073,709,551,615` accepted, then subsequent non-zero deltas rejected). On maximum-value coupons (`price = 10,000,000,000`, `market = 1`), up to `1,844,674,407` packets are accepted before rejection. Rejected packets do not freeze the ledger (subsequent coupons fitting within remaining headroom continue to be accepted), do not burn nonces, and do not pollute the replay window.
+* **Replay Protection (Near-Term Duplicate Prevention):** Exact FIFO sliding window of **64 accepted packets** (commerce/coupon) and **1,024 accepted packets** (`EMS_SOS`, `VEH_SOFT_BRICK`, `SAT_JAM_BYPASS`). Replays occurring beyond the 64-entry (or 1,024-entry) window are not blocked; long-term deduplication across extended timeframes must be enforced by an upstream monotonic sequence or persistent ledger.
 
 ### Official Cryptographic Seals (`SHA-256` Audit Manifest)
 <details>
@@ -67,20 +90,21 @@ All verification results reported below were produced on physical `x86_64` hardw
 </details>
 
 ---
-## 4. Executive & Legal Governance Translation (For C-Suite & General Counsel)
+## 5. Executive & Legal Governance Translation (For C-Suite & General Counsel)
 
 | Technical Architecture | Business, Operational & Legal Value |
 | :--- | :--- |
 | **14 KB Bare-Metal Core**<br>(`54.72–155.62 M TX/s` \| `15.33–21.46 W` RAPL) | **Maximum Infrastructure TCO Compression:** Processes **70.43M** real network DDoS flows in **1.054 s** and **7.51M** automotive CAN frames in **0.137 s** at **15.33–21.46 W** on standard air-cooled 4x P-Cores with zero throttling—consolidating multi-node clusters onto edge or standard servers. |
-| **Bounded Static Memory Vault**<br>(`0 B` Runtime Heap) | **Zero OOM Downtime & HIPAA/GDPR Mitigation:** Confines all execution state inside hardware-isolated static memory bounds with zero dynamic heap—eliminating OOM crashes and dynamic memory scraping or PHI data exposure. |
-| **OS-Decoupled Hardware Interlock**<br>*(Fail-Closed `AUTH_LOCKED` + Token Restore)* | **Certification-Ready Safety Evidence:** Proves deterministic fail-closed survival across **500k encoding-confusion payloads** (`MISSED: 0`), **14 state-transition scenarios** (`0` unauthorized bypasses while locked), and **real solar wind + CAN-Bus hybrid storms** (`1,506 / 1,506` SOS recall), supporting automotive (**ISO 26262**) and aerospace (**DO-178C**) workflows. |
+| **Bounded Static Memory Arena**<br>*(0 Dynamic Allocator Imports in Core)* | **Deterministic Memory Footprint & PHI Residue Controls:** Confines execution state inside a caller-supplied 256 KB aligned static arena with zero `malloc`/`new` imports in the freestanding core—eliminating dynamic heap fragmentation and verified via arena/telemetry PHI residue scans. |
+| **OS-Decoupled Hardware Interlock**<br>*(Fail-Closed `AUTH_LOCKED` + Token Restore)* | **Safety Engineering Evidence:** Demonstrates deterministic fail-closed lock behavior across **500k encoding-confusion payloads** (`MISSED: 0`), **14 state-transition scenarios + 512-bit token tamper sweep** (`0` unauthorized bypasses while locked), and **real solar wind + CAN-Bus hybrid storms** (`1,506 / 1,506` SOS recall), providing empirical evidence suitable for automotive (**ISO 26262**) and aerospace (**DO-178C**) safety engineering workflows. |
 
 ---
 
-## 5. Protected IP Governance & Settlement Terms
+## 6. Protected IP Governance & Settlement Terms
 
 * **Patent Pending & Zero Pre-Settlement Exposure:** Core architectures are protected under active patent applications (currently within the 18-month pre-publication confidentiality window) and strict trade secret governance. Core state-machine source modules, compiled binaries (`14 KB` core), and the sole Master Token are **never** released under NDA or evaluation agreements alone.
 * **Verified T/T Settlement & Mass Production Turnkey Handover:** Full source code, compiled binaries, the sole Master Token, the complete **Mass Production HIL Verification & Sign-Off Protocol (`SHUZI-2026-HIL-SPEC_V8.5`)**, and optional **Pre-Publication Patent Buyout & Voluntary Withdrawal** transfer **strictly upon verified Telegraphic Transfer (T/T) settlement** *(no escrow or post-delivery clawback)*.
+
 
 ### Public Artifacts & One-Click Dossier
 
