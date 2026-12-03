@@ -78,6 +78,18 @@ For complete details on the verified operational scope, SHA-256 audit logs, lega
 * **Commerce / Coupon Value Domain:** Coupons are accepted strictly when `0 < market < price <= 10,000,000,000` (cents) and `nonce != 0`. Packets with invalid values, invalid magic bytes, or `nonce == 0` are rejected prior to replay-window insertion and do not consume sequence numbers or evict active window entries.
 * **64-Bit Ledger Overflow Protection (Exact `UINT64_MAX` Boundary):** `saved_cents` is an unsigned 64-bit counter (`uint64_t`) guarded by pre-insertion overflow detection (`__builtin_add_overflow`). Packets that would push the cumulative sum to $\ge 2^{64}$ are rejected fail-closed (`sum == 2^64` rejected; `sum == 2^64 - 1 = 18,446,744,073,709,551,615` accepted, then subsequent non-zero deltas rejected). On maximum-value coupons (`price = 10,000,000,000`, `market = 1`), up to `1,844,674,407` packets are accepted before rejection. Rejected packets do not freeze the ledger (subsequent coupons fitting within remaining headroom continue to be accepted), do not burn nonces, and do not pollute the replay window.
 * **Replay Protection (Near-Term Duplicate Prevention):** Exact FIFO sliding window of **64 accepted packets** (commerce/coupon) and **1,024 accepted packets** (`EMS_SOS`, `VEH_SOFT_BRICK`, `SAT_JAM_BYPASS`). Replays occurring beyond the 64-entry (or 1,024-entry) window are not blocked; long-term deduplication across extended timeframes must be enforced by an upstream monotonic sequence or persistent ledger.
+* **Multi-Bit Upset (MBU) Fault Characteristics:** The 32-byte wire packet carries no embedded CRC/MAC. Under uniform 2–8 bit flips (`13,102,511` fuzz cases), **83.33%** (`4,162,280 / 4,995,079`) of header-intact upsets are rejected by semantic field validation, **6.36%** (`832,799`) are accepted with mutated payload/nonce, **0.77%** (`100,602`) trigger hardware fail-closed lock (`FLAG_VEH_BRICK`), and **0.10%** (`13,043`) mutate non-SOS packets into valid SOS lane events. Safety-critical medical or automotive links require physical/link-layer integrity checks (CRC/MAC) or multi-bit Hamming-distance flag encoding.
+- **Recovery Token Protection:** `EXPECTED_TOKEN_HASH_MASKED` uses `0xA7` XOR obfuscation at rest; cryptographic protection relies on the 512-bit entropy of `vault_token.bin` and strict OS file permissions (`chmod 600`).
+
+### 4.3 Audit Scope & Unverified Workload Scenarios
+
+| Verification Status | Scope & Verified Properties |
+| :--- | :--- |
+| **Empirically Verified** | Value domain (`0 < b < a <= 10^10`), replay window depths (`64 / 1024`), replay-window non-pollution (invalid value, bad magic, overflow reject), exact `2^64 - 1` overflow boundary fail-closed, MBU residual rates, exhaustive 512-bit token flip rejection, `restore()` length probes, `init()` alignment/size guards, `raw_sha256` length guard (`<= 119B`) & ASan memory safety |
+| **Model-Specific Assumptions** | MBU percentages apply specifically to uniform 2–8 bit flips; replay tracking assumes caller-supplied `nonce` keys |
+| **Out of Black-Box C-ABI Scope** | Runtime zero-heap verification (`strace`/`ltrace`), stack/register PHI residual inspection, isolated comparison primitive timing, salted vs. unsalted state seal inspection |
+| **Unverified / Future Workloads** | Queue-overflow priority retention under saturation (`Priority Survival` beyond nominal queue depth), multi-threaded/multi-worker shared-state contention, and multi-hour continuous endurance runs |
+
 
 ### Official Cryptographic Seals (`SHA-256` Audit Manifest)
 <details>
