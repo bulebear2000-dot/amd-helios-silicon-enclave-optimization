@@ -4,14 +4,14 @@
 
 | Core Footprint | Time-to-Market Advantage | Empirical Throughput & Power | IP Provenance & Status |
 | :--- | :--- | :--- | :--- |
-| **`14 KB` Bare-Metal**<br>*(0 B Runtime Heap)* | **-18 to 36 Months**<br>*(Zero ASIC Tape-Out / NRE)* | **`54.72–155.62 M TX/s`**<br>**`15.33–21.46 W`** RAPL Power (UNB 70.4M) | **100% Clean-Room IP**<br>*(US/KR Compliant \| Patent Pending)* |
+| **`14 KB` Bare-Metal**<br>*(0 Allocator Imports in Core)* | **-18 to 36 Months**<br>*(Zero ASIC Tape-Out / NRE)* | **`54.72–155.62 M TX/s`**<br>**`15.33–21.46 W`** RAPL Power (UNB 70.4M) | **100% Clean-Room IP**<br>*(US/KR Compliant \| Patent Pending)* |
 
 ---
 
 ## 1. Zero-Tapeout Architecture & Drop-In Readiness
-**Project Shuzi (v8.5-EXTREME)** deploys an ultra-compact `14 KB` bare-metal deterministic engine with bounded zero-leak memory execution across COTS `x86_64` and `ARM64` hardware—eliminating traditional custom ASIC tape-out and NRE costs.
+**Project Shuzi (v8.5-EXTREME)** deploys an ultra-compact `14 KB` bare-metal deterministic engine within a caller-supplied `256 KB` aligned static arena (zero dynamic allocator imports in freestanding build) across COTS `x86_64` and `ARM64` hardware—eliminating traditional custom ASIC tape-out and NRE costs.
 
-* **Day-1 COTS & Gen+1 Silicon Ready:** Operates as a zero-overhead bare-metal firmware shield on mass-market processors, or integrates as a sealed hardware safety enclave without custom fab delays.
+* **Day-1 COTS & Gen+1 Silicon Ready:** Operates as a freestanding bare-metal firmware shield on mass-market processors, or integrates as a sealed hardware safety enclave without custom fab delays.
 * **Immediate SMT & HIL Integration:** Deploys onto existing SMT lines and ISO 7637-2 compliant protection circuitry using standard test equipment.
 * **Compressed Time-to-Market:** Cuts launch timelines by **18 to 36 months** by keeping the core pre-verified while teams adapt peripheral endpoints in the application integration layer.
 * **Resilient Multi-Sourced Supply Chain:** Runs on off-the-shelf COTS components, ensuring predictable BOM costs and eliminating single-vendor silicon bottlenecks.
@@ -29,9 +29,9 @@
 | Domain | Verified Capability & Audit Proof |
 | :--- | :--- |
 | **Compute & Thermal ROI** | Processes **70.43M real UNB CIC-DDoS2019 flows** in **`1.054 s` (`66.84 M TX/s`)** and **3.39M IoT/MQTT records** in **`0.022 s` (`155.62 M TX/s`)** at **`15.33–21.46 W`** average RAPL power (`37.0–52.0 °C` peak air-cooled, zero throttling). |
-| **Automotive & Space Interlock** | Absorbs **7.51M HCRL CAN-Bus frames** (`54.72 M TX/s`) and **7.53M Ground+Space hybrid packets** (CAN-Bus attack + CelesTrak solar wind, **`61.89 M TX/s`**, **`1,506 / 1,506` SOS recall**) while enforcing **ISO 26262 Fail-Closed `AUTH_LOCKED`** (`0` unauthorized bypasses while locked). |
-| **Zero-Visibility PHI Vault** | Confines telemetry inside an OS-decoupled static enclave (`14 KB` core, `0 B` dynamic runtime heap) with hardware-enforced AES-256 encryption, eliminating external memory-scraping or PHI exposure (HIPAA/GDPR). |
-| **Immutable Audit Trail** | Generates cryptographically sealed `SHA-256` input/output manifests across all runs, including **`500,000` Unicode/encoding-confusion payloads** (`13,758 / 13,758` valid SOS forwarded, **`MISSED: 0`**, **`0` false positives**). |
+| **Automotive & Space Interlock** | Absorbs **7.51M HCRL CAN-Bus frames** (`54.72 M TX/s`) and **7.53M Ground+Space hybrid packets** (CAN-Bus attack + CelesTrak solar wind, **`61.89 M TX/s`**, **`1,506 / 1,506` SOS recall**) while enforcing **deterministic fail-closed lock (`AUTH_LOCKED`)** (`0` unauthorized bypasses while locked; provides empirical evidence for ISO 26262 workflows, not a formal certification claim). |
+| **Static-Memory PHI Residue Control** | Confines execution state inside an OS-decoupled `256 KB` static arena (`14 KB` core, zero dynamic allocator imports) verified via arena and telemetry cleartext residue scans (designed to support HIPAA/GDPR data-minimization workflows; transport encryption and stack/register sanitization are managed at the deployment boundary). |
+| **Immutable Audit Trail** | Generates cryptographically sealed `SHA-256` input/output manifests across all runs, including **`500,000` Unicode/encoding-confusion payloads** (`13,758 / 13,758` valid SOS forwarded, **`MISSED: 0`**, **`0` false positives**) and **200.65M+ differential C-ABI fuzzing cases** (`0` failures across seeds `20261203` & `777`, exact `2^64 - 1` `uint64_t` fail-closed boundary verified). |
 
 ---
 
