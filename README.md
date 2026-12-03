@@ -65,11 +65,11 @@ To ensure complete transparency between empirical verification and system integr
 
 | Legacy / Marketing Term | Verified Engineering Scope |
 | :--- | :--- |
-| ~~Cryptographically Constant-Time~~ | **No timing leakage detected** (`dudect` Welch's t-test, $n = 50,000$/class, $\|t\| = 0.42 < 4.5$; isolated comparison primitive timing requires separate microbenchmarking) |
-| ~~Zero-Knowledge PHI Privacy Sandbox~~ | **Deterministic PHI residue scan** across 256 KB arena & 128 B telemetry output (not a cryptographic ZKP; stack/register residuals require separate inspection) |
-| ~~Static 256KB Arena & 0B Heap~~ | **Zero dynamic allocator imports** in freestanding core (`nm -u` static symbol audit; runtime `strace`/`ltrace` verification is deployment-dependent) |
-| ~~ISO 26262 Fail-Closed~~ | **Deterministic fail-closed lock behavior verified** (`VEH_SOFT_BRICK` halts ingestion with `SHUZI_ERR_AUTH_LOCKED`; not a formal ISO 26262 certification claim) |
-| ~~Zero False Negative~~ | **Zero false negatives within the active FIFO replay window** (64 accepted packets for commerce; 1,024 accepted packets for mission/SOS lanes) |
+| Cryptographically Constant-Time~~ | **No timing leakage detected** (`dudect` Welch's t-test, $n = 50,000$/class, $\|t\| = 0.42 < 4.5$; isolated comparison primitive timing requires separate microbenchmarking) |
+| Zero-Knowledge PHI Privacy Sandbox~~ | **Deterministic PHI residue scan** across 256 KB arena & 128 B telemetry output (not a cryptographic ZKP; stack/register residuals require separate inspection) |
+| Static 256KB Arena & 0B Heap~~ | **Zero dynamic allocator imports** in freestanding core (`nm -u` static symbol audit; runtime `strace`/`ltrace` verification is deployment-dependent) |
+| ISO 26262 Fail-Closed~~ | **Deterministic fail-closed lock behavior verified** (`VEH_SOFT_BRICK` halts ingestion with `SHUZI_ERR_AUTH_LOCKED`; not a formal ISO 26262 certification claim) |
+| Zero False Negative~~ | **Zero false negatives within the active FIFO replay window** (64 accepted packets for commerce; 1,024 accepted packets for mission/SOS lanes) |
 
 ### 4.2 Input Domain, Overflow Protection & Replay Window Semantics
 
