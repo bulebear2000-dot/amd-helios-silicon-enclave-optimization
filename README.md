@@ -59,17 +59,19 @@ All verification results reported below were produced on physical `x86_64` hardw
 
 ## 4. Verified Operational Envelope & Security Boundaries
 
-To ensure complete transparency between empirical verification and system integration requirements, the engine's exact operational boundaries are documented below:
+The engine's verified operational boundaries, terminology precision, overflow semantics, audit scopes, cryptographic manifests, executive governance, IP terms, evaluation tracks, and enterprise contact channels are documented in the repository.
+
+For complete details on the verified operational scope, SHA-256 audit logs, legal governance, and public red-team challenge protocols, please visit the [AMD Helios Silicon Enclave Optimization Repository](https://github.com/bulebear2000-dot/amd-helios-silicon-enclave-optimization/tree/main).
 
 ### 4.1 Terminology & Claim Precision
 
 | Legacy / Marketing Term | Verified Engineering Scope |
 | :--- | :--- |
-| Cryptographically Constant-Time~~ | **No timing leakage detected** (`dudect` Welch's t-test, $n = 50,000$/class, $\|t\| = 0.42 < 4.5$; isolated comparison primitive timing requires separate microbenchmarking) |
-| Zero-Knowledge PHI Privacy Sandbox~~ | **Deterministic PHI residue scan** across 256 KB arena & 128 B telemetry output (not a cryptographic ZKP; stack/register residuals require separate inspection) |
-| Static 256KB Arena & 0B Heap~~ | **Zero dynamic allocator imports** in freestanding core (`nm -u` static symbol audit; runtime `strace`/`ltrace` verification is deployment-dependent) |
-| ISO 26262 Fail-Closed~~ | **Deterministic fail-closed lock behavior verified** (`VEH_SOFT_BRICK` halts ingestion with `SHUZI_ERR_AUTH_LOCKED`; not a formal ISO 26262 certification claim) |
-| Zero False Negative~~ | **Zero false negatives within the active FIFO replay window** (64 accepted packets for commerce; 1,024 accepted packets for mission/SOS lanes) |
+| Cryptographically Constant-Time | **No timing leakage detected** (`dudect` Welch's t-test, $n = 50,000$/class, $\|t\| = 0.42 < 4.5$; isolated comparison primitive timing requires separate microbenchmarking) |
+| Zero-Knowledge PHI Privacy Sandbox | **Deterministic PHI residue scan** across 256 KB arena & 128 B telemetry output (not a cryptographic ZKP; stack/register residuals require separate inspection) |
+| Static 256KB Arena & 0B Heap | **Zero dynamic allocator imports** in freestanding core (`nm -u` static symbol audit; runtime `strace`/`ltrace` verification is deployment-dependent) |
+| ISO 26262 Fail-Closed | **Deterministic fail-closed lock behavior verified** (`VEH_SOFT_BRICK` halts ingestion with `SHUZI_ERR_AUTH_LOCKED`; not a formal ISO 26262 certification claim) |
+| Zero False Negative | **Zero false negatives within the active FIFO replay window** (64 accepted packets for commerce; 1,024 accepted packets for mission/SOS lanes) |
 
 ### 4.2 Input Domain, Overflow Protection & Replay Window Semantics
 
