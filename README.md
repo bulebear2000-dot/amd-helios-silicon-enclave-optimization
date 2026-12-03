@@ -121,7 +121,7 @@ For complete details on the verified operational scope, SHA-256 audit logs, lega
   * **Ground + Space Hybrid SOS Audit (7.53M Packets):** [`AUDIT_REPORT_20261202_143126.log`](./REPORTS/AUDIT_REPORT_20261202_143126.log) *(+[`.sha256`](./REPORTS/AUDIT_REPORT_20261202_143126.log.sha256))*
 
 ---
-## 6. Open Black-Box Challenge & Enterprise Acquisition Protocol
+## 7. Open Black-Box Challenge & Enterprise Acquisition Protocol
 
 All evaluations run **100% asynchronously inside a physically air-gapped testbed** via Pure ASCII CSV or Python script exchange—preventing reverse engineering and side-channel leaks. **No remote live demos, source code, binaries, or hardware probing access are provided prior to closing; all physical handovers occur strictly on-site upon confirmed T/T settlement.**
 
@@ -131,7 +131,7 @@ All evaluations run **100% asynchronously inside a physically air-gapped testbed
 | **Track B: Enterprise Custom Audit & IP Buyout** | **Qualified Entities Only** *(MNDA + CFIUS/Export Control screening)* | **Input:** Multi-billion-record custom CSV (`6-column Pure ASCII test_vectors.csv`, submitted ≥2h prior to KST slot)<br>**On-Site Closing & Handover:** Upon formal acquisition commitment, closing executes via simultaneous in-person handover—either at **Buyer's HQ** *(travel/logistics sponsored by buyer)* or **Seoul, South Korea** *(5-star hotel hosted by seller)*. Full source, binaries, the sole Master Token & **Mass Production HIL Spec** transfer and verify live on the spot **strictly upon confirmed T/T lump-sum settlement** *(no escrow/clawback)*. |
 ---
 
-## 7. Corporate Inquiries & Challenge Submission
+## 8. Corporate Inquiries & Challenge Submission
 
 > Ready to test `Project Shuzi` against your own adversarial payload or initiate an enterprise IP acquisition?
 
