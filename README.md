@@ -37,9 +37,9 @@ Project Shuzi utilizes a two-lane isolation pipeline (Main Worker + Dedicated SO
 
 ---
 
-## 3. Verified Empirical Audit Seals (`AUDIT_REPORT_20261208_120312.log` | 14/14 PASS, 0 Warnings)
+## 3. Verified Empirical Audit Seals (`AUDIT_REPORT_20261207_182235.log` | 14/14 PASS, 0 Warnings)
 
-All verification results reported below were produced on `x86-64` hardware using the `v8.5-EXTREME` build. Every audit log is indexed by `SHA-256` manifests and sealed in a GPG-signed evidence bundle (`shuzi_evidence_20261208_120312.tar.gz`, fingerprint `847690BFFCBDCB5B643C1DF4976916BE08BF90E5`).
+All verification results reported below were produced on `x86-64` hardware using the `v8.5-EXTREME` build. Every audit log is indexed by `SHA-256` manifests and sealed in a GPG-signed evidence bundle (`shuzi_evidence_20261207_182235.tar.gz`, fingerprint `847690BFFCBDCB5B643C1DF4976916BE08BF90E5`).
 
 | Audit Suite | Dataset & Scale | Measured Rate / Scale | Safety, Memory & Integrity Verdict |
 | :--- | :--- | :---: | :--- |
@@ -91,11 +91,11 @@ For complete details on the verified operational scope, SHA-256 audit logs, lega
 
 ### Official Cryptographic Seals (`SHA-256` Audit Manifest)
 <details>
-<summary><b>▶ Click to Expand Full SHA-256 Manifest (Final Sealed Audit Report — 2026-12-08 12:03:12)</b></summary>
+<summary><b>▶ Click to Expand Full SHA-256 Manifest (Final Sealed Audit Report — 2026-12-07 18:22:35)</b></summary>
 
 #### Final Sealed Audit Report & Signed Evidence Bundle (`v8.5-EXTREME`)
-* `fb2127b89c803b1497518456eb47292bf997e19ca195461a99a441ae61493f84` — `AUDIT_REPORT_20261208_120312.log` *(14/14 Steps ALL PASS, 0 Warnings — includes core parity, gatekeeper CLI/adapter, async state persistence, virtual/process MUX, two-slot key rotation, 124 red-team checks, 41 key-holder insider checks, 18 datasets, 1B hostile CSV fuzzing, 1T soak & 6-domain verification)*
-* `89dad780cf613aa2276a465421599f544f4ef916807783fe094ed0e5484bc939` — `shuzi_evidence_20261208_120312.tar.gz` *(Detached GPG-signed evidence bundle `.tar.gz.asc` verified `Good signature`, `0` token files; signing key fingerprint `847690BFFCBDCB5B643C1DF4976916BE08BF90E5`)*
+* `010cb1337aaf713ba702a8dba1b21d6955a694bc2fe46e27dd8753a5b2c3cb43` — `AUDIT_REPORT_20261207_182235.log` *(14/14 Steps ALL PASS, 0 Warnings — includes core parity, gatekeeper CLI/adapter, async state persistence, virtual/process MUX, two-slot key rotation, 124 red-team checks, 41 key-holder insider checks, 18 datasets, 1B hostile CSV fuzzing, 1T soak & 6-domain verification)*
+* `c48a5bdca949aaa8e7c6c9dcd968a7593ee4592ab205d1b7093336e8c7d461f7` — `shuzi_evidence_20261207_182235.tar.gz` *(Detached GPG-signed evidence bundle `.tar.gz.asc` verified `Good signature`, `0` token files; signing key fingerprint `847690BFFCBDCB5B643C1DF4976916BE08BF90E5`)*
 </details>
 
 ---
@@ -119,10 +119,9 @@ For complete details on the verified operational scope, SHA-256 audit logs, lega
 ### Public Artifacts & One-Click Dossier
 
 * **Public Redacted Dossier & Cryptographic Verification (`REPORTS/`):**
-  * **Scope of Verification and Limitations (8 Pages, Public Redacted PDF — `SHA-256: 2e57ddf65dc2033229763a8facac596087dffaefa8df33e09b3b6c6a5af846c4`):** [`SHUZI_v8_5_EXTREME_Scope_and_Limitations_Public_Redacted.pdf`](./REPORTS/SHUZI_v8_5_EXTREME_Scope_and_Limitations_Public_Redacted.pdf)
-  * **Detached GPG Signature (`.asc`):** [`SHUZI_v8_5_EXTREME_Scope_and_Limitations_Public_Redacted.pdf.asc`](./REPORTS/SHUZI_v8_5_EXTREME_Scope_and_Limitations_Public_Redacted.pdf.asc)
+  * **Scope of Verification and Limitations (8 Pages, Public Redacted PDF):** [`SHUZI_v8_5_EXTREME_Scope_and_Limitations_Public_Redacted.pdf`](./REPORTS/SHUZI_v8_5_EXTREME_Scope_and_Limitations_Public_Redacted.pdf)
   * **Release Signing Public Key (Fingerprint `847690BFFCBDCB5B643C1DF4976916BE08BF90E5`):** [`SHUZI_PUBLIC_KEY_976916BE08BF90E5.asc`](./REPORTS/SHUZI_PUBLIC_KEY_976916BE08BF90E5.asc)
-  * **Sealed Master Audit & Evidence Digests (`v8.5-EXTREME`):** `AUDIT_REPORT_20261208_120312.log` (`SHA-256: fb2127b8...`, 14/14 PASS, 0 Warnings) & `shuzi_evidence_20261208_120312.tar.gz` (`SHA-256: 89dad780...`, MNDA/Settlement release only)
+  * **Sealed Master Audit & Evidence Digests (`v8.5-EXTREME`):** `AUDIT_REPORT_20261207_182235.log` (`SHA-256: 010cb133...`, 14/14 PASS, 0 Warnings) & `shuzi_evidence_20261207_182235.tar.gz` (`SHA-256: c48a5bdc...`, MNDA/Settlement release only)
 
 ---
 
