@@ -1,5 +1,7 @@
 # Project Shuzi (v8.5-EXTREME) — Deterministic Front-Gate & Gatekeeper IP
 
+<img width="1672" height="941" alt="EL7" src="https://github.com/user-attachments/assets/b4b0611d-ce3b-4259-97b3-2ef244a83106" />
+
 | Architecture Profile | Memory Integrity | Core Filter Throughput | Adversarial & Safety Recall |
 | :---: | :---: | :---: | :---: |
 | **Compact Black-Box Core + Gatekeeper** | **188 KB Fixed RSS** *(0 Heap Calls Post-Init)* | **~90M vec/s/core** *(360M over 4 cores)* | **100.00% SOS Delivery** *(10,001 / 10,001 in Isolated Lane)* |
