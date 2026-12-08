@@ -31,7 +31,7 @@
 
 Project Shuzi utilizes a two-lane isolation pipeline (Main Worker + Dedicated SOS Worker) behind a cryptographic gatekeeper to guarantee distress-signal survival even when the main lane is saturated or locked.
 
-<img width="1377" height="768" alt="image_68491648" src="https://github.com/user-attachments/assets/ace3f708-adc7-43fa-87ef-68fdd64c34da" />
+<img width="1319" height="736" alt="EL6" src="https://github.com/user-attachments/assets/f8558ca9-b0aa-4f7a-b178-f7a5c9752653" />
 
 ---
 
