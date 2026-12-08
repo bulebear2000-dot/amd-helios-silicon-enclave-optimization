@@ -37,9 +37,9 @@ Project Shuzi utilizes a two-lane isolation pipeline (Main Worker + Dedicated SO
 
 ---
 
-## 3. Verified Empirical Audit Seals (`AUDIT_REPORT_20261207_182235.log` | 14/14 PASS, 0 Warnings)
+## 3. Verified Empirical Audit Seals (`AUDIT_REPORT_20261208_125318.log` | 14/14 PASS, 0 Warnings)
 
-All verification results reported below were produced on `x86-64` hardware using the `v8.5-EXTREME` build. Every audit log is indexed by `SHA-256` manifests and sealed in a GPG-signed evidence bundle (`shuzi_evidence_20261207_182235.tar.gz`, fingerprint `847690BFFCBDCB5B643C1DF4976916BE08BF90E5`).
+All verification results reported below were produced on `x86-64` hardware using the `v8.5-EXTREME` build. Every audit log is indexed by `SHA-256` manifests and sealed in a GPG-signed evidence bundle (`shuzi_evidence_20261208_125318.tar.gz`, fingerprint `847690BFFCBDCB5B643C1DF4976916BE08BF90E5`).
 
 | Audit Suite | Dataset & Scale | Measured Rate / Scale | Safety, Memory & Integrity Verdict |
 | :--- | :--- | :---: | :--- |
