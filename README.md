@@ -120,6 +120,7 @@ For complete details on the verified operational scope, SHA-256 audit logs, lega
 
 * **Public Redacted Dossier & Cryptographic Verification (`REPORTS/`):**
   * **Scope of Verification and Limitations (8 Pages, Public Redacted PDF):** [`SHUZI_v8_5_EXTREME_Scope_and_Limitations_Public_Redacted.pdf`](./REPORTS/SHUZI_v8_5_EXTREME_Scope_and_Limitations_Public_Redacted.pdf)
+  * **U.S. Congressional & BIS Hardware Compliance Brief (1 Page, Executive PDF):** [`SHUZI_v8_5_US_Congressional_BIS_Compliance_Brief.pdf`](./REPORTS/SHUZI_v8_5_US_Congressional_BIS_Compliance_Brief.pdf)
   * **Release Signing Public Key (Fingerprint `847690BFFCBDCB5B643C1DF4976916BE08BF90E5`):** [`SHUZI_PUBLIC_KEY_976916BE08BF90E5.asc`](./REPORTS/SHUZI_PUBLIC_KEY_976916BE08BF90E5.asc)
   * **Sealed Master Audit & Evidence Digests (`v8.5-EXTREME`):** `AUDIT_REPORT_20261208_125318.log` (`SHA-256: fb2127b8...`, 14/14 PASS, 0 Warnings) & `shuzi_evidence_20261208_125318.tar.gz` (`SHA-256: 89dad780...`, MNDA/Settlement release only)
 
