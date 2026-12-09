@@ -41,6 +41,8 @@ Project Shuzi utilizes a two-lane isolation pipeline (Main Worker + Dedicated SO
 
 All verification results reported below were produced on `x86-64` hardware using the `v8.5-EXTREME` build. Every audit log is indexed by `SHA-256` manifests and sealed in a GPG-signed evidence bundle (`shuzi_evidence_20261208_125318.tar.gz`, fingerprint `847690BFFCBDCB5B643C1DF4976916BE08BF90E5`).
 
+<img width="1672" height="941" alt="SHUZI_BENCH1t" src="https://github.com/user-attachments/assets/3a00ad88-76ab-476e-bde9-383e4cf0cf1a" />
+
 | Audit Suite | Dataset & Scale | Measured Rate / Scale | Safety, Memory & Integrity Verdict |
 | :--- | :--- | :---: | :--- |
 | **1. Core Determinism, 1T Soak & Thermal**<br>*(10B, 100B & 1 Trillion Vector Runs)* | **4 Workers × 10B / 100B / 1T Vectors**<br>*(60% & 90% Hostile Mix; 76.6-min 1T Soak)* | **~90M vec/s/core** *(90%)*<br>**244.8M/s** *(1T, 5.41M vec/J)* | **100% Counter & `SHA-256` Match**<br>**188 KB Fixed RSS**, **0 Throttling** \| **PASS** |
