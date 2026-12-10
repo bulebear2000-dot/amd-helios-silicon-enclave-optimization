@@ -93,7 +93,7 @@ For complete details on the verified operational scope, SHA-256 audit logs, lega
 
 ### Official Cryptographic Seals (`SHA-256` Audit Manifest)
 <details>
-<summary><b>▶ Click to Expand Full SHA-256 Manifest (Final Sealed Audit Report — 2026-12-07 18:22:35)</b></summary>
+<summary><b>▶ Click to Expand Full SHA-256 Manifest (Final Sealed Audit Report — 2026-12-08 12:53:18)</b></summary>
 
 #### Final Sealed Audit Report & Signed Evidence Bundle (`v8.5-EXTREME`)
 * `fb2127b89c803b1497518456eb47292bf997e19ca195461a99a441ae61493f84` — `AUDIT_REPORT_20261208_125318.log` *(14/14 Steps ALL PASS, 0 Warnings — includes core parity, gatekeeper CLI/adapter, async state persistence, virtual/process MUX, two-slot key rotation, 124 red-team checks, 41 key-holder insider checks, 18 datasets, 1B hostile CSV fuzzing, 1T soak & 6-domain verification)*
